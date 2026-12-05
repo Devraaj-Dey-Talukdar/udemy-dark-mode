@@ -69,4 +69,11 @@ Bug reports should include the Udemy page type, the relevant DOM element/classes
 
 ## License
 
-No open-source license has been applied to this repository. Unless a license is added by the maintainer, all rights remain reserved; making the repository public does not by itself grant permission to redistribute or modify the code.
+## License
+
+This project is licensed under the MIT License.
+See [LICENSE](LICENSE) for details.
+
+The license applies to this project's original code and assets only.
+Udemy's name, logos, trademarks and website content remain the
+property of their respective owners.
