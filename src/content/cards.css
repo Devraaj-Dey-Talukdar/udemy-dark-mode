@@ -1,0 +1,703 @@
+/* ==========================================================================
+   Udemy Dark Mode · 03 · cards and carousels
+   --------------------------------------------------------------------------
+   Course cards, recommendation rails, "continue learning" lecture cards and
+   the horizontal cards used across the homepage and the browse pages.
+
+   Selector note: Udemy hashes CSS-module class names, but the *prefix* is
+   stable (`vertical-card_card__`, `lecture-progress-card_lecture-info__`, …).
+   Every selector below therefore uses the stable fragment, never the hash.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Standard course card
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    section[class*="vertical-card_card"],
+    [class*="vertical-card_card"],
+    [class*="course-card"],
+    [class*="course-unit_course-card"],
+    [class*="course-card_card"],
+    section[class*="_card_2x17l_"],
+    [class*="srp-course-card"][class*="__card"],
+    [class*="bordered-course-card"],
+    [class*="pro-content-card"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+    outline-color: var(--udm-border-soft) !important;
+    box-shadow: none !important;
+    transition: border-color var(--udm-duration) var(--udm-ease),
+                background-color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :is(
+    section[class*="vertical-card_card"],
+    [class*="vertical-card_card"],
+    [class*="course-card"],
+    [class*="course-unit_course-card"],
+    section[class*="_card_2x17l_"],
+    [class*="srp-course-card"][class*="__card"],
+    [class*="bordered-course-card"],
+    [class*="pro-content-card"]
+):hover {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    outline-color: var(--udm-border-strong) !important;
+}
+
+/* Card text ----------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="card-title_clipped"],
+    [class*="card-title"],
+    [class*="course-card_title"],
+    [class*="card_title"],
+    [class*="_title_1u84q_"],
+    [class*="shopping-item_course-title"]
+) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="card-authors"], [class*="course-card_author"], [class*="card_author"], [class*="_authors_4umxw_"]) {
+    color: var(--udm-text-3) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="card-headline"],
+    [class*="card-subtitle"],
+    [class*="card_meta"],
+    [class*="course-card_meta"],
+    [class*="_description_1e6kr_"]
+) {
+    color: var(--udm-text-3) !important;
+}
+
+/* Rating pill --------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([class*="tag_rating"], [class*="_tag_9k3bu_"], [class*="tag_tag"]:has(svg[class*="star"])) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="tag_rating"], [class*="_tag_9k3bu_"], [class*="tag_tag"]) {
+    border-color: var(--udm-border) !important;
+}
+
+/* Stars keep Udemy's amber. */
+html[data-udm-theme="dark"] :is([class*="tag_rating"], [class*="star-rating"]) :is(svg, span, [class*="rating"]) {
+    color: inherit;
+}
+
+/* Ribbon / Bestseller ------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([class*="ribbon-tag"], [class*="ribbon_ribbon"], [class*="badge-bestseller"]) {
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+}
+
+/* Inner spans of the ribbon wrapper inherit the badge colours. The `:not()`
+   is load-bearing: the ribbon itself is a `span` nested inside the tag
+   wrapper, and a plain descendant selector painted it transparent. */
+html[data-udm-theme="dark"] :is([class*="ribbon-tag"], [class*="ribbon_ribbon"]) span:not([class*="ribbon"]) {
+    background-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+}
+
+/* Price --------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="base-price-text"],
+    [data-purpose="price-text-container"],
+    [class*="price-text"]
+) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="base-price-text"], [data-purpose="price-text-container"]) :is(span, div) {
+    color: var(--udm-text) !important;
+}
+
+/* The struck-through original price should stay visibly secondary. */
+html[data-udm-theme="dark"] :is(
+    [data-purpose="original-price-container"],
+    [class*="original-price"],
+    [class*="price-text"] del,
+    [class*="price-text"] s
+) {
+    color: var(--udm-text-3) !important;
+}
+
+/* Purchase controls on a card ---------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [data-purpose="add-to-cart"] button,
+    [data-testid="add-to-cart-button"],
+    button[class*="add-to-cart"]
+) {
+    background-color: transparent !important;
+    border: 1px solid var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [data-purpose="add-to-cart"] button,
+    [data-testid="add-to-cart-button"],
+    button[class*="add-to-cart"]
+):hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent-hover) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* Wishlist heart and card icon buttons -------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [data-purpose="wishlist-button"],
+    [class*="wishlist"],
+    [class*="card"] button[class*="icon"]
+) {
+    background-color: rgb(16 18 24 / 70%) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"] :is([data-purpose="wishlist-button"], [class*="wishlist"]):hover {
+    background-color: rgb(16 18 24 / 90%) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Continue-learning / lecture progress card
+   --------------------------------------------------------------------------
+   Verified structure (see DOM_Notes.md §16):
+     .lecture-progress-card_lecture-progress-card
+       ├─ .lecture-progress-card_lecture-image-wrapper
+       └─ .lecture-progress-card_lecture-info
+            └─ a[data-testid="lecture-title"]::after   ← the white hover plate
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="lecture-progress-card_lecture-progress-card"],
+    [class*="lecture-progress-card_"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="lecture-progress-card_lecture-info"],
+    [class*="lecture-progress-card_info"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="lecture-progress-card_lecture-progress-card"],
+    [class*="lecture-progress-card_"]
+):hover,
+html[data-udm-theme="dark"] :is([class*="lecture-progress-card_"], [class*="lecture-progress-card_lecture-progress-card"]):hover
+    :is([class*="lecture-progress-card_lecture-info"], [class*="lecture-progress-card_info"]) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+/* The title link stretches an absolutely positioned ::after over the whole
+   info pane. Udemy paints it white on hover; keep it invisible. */
+html[data-udm-theme="dark"] :is(a[data-testid="lecture-title"], [class*="lecture-progress-card_lecture-title"])::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="lecture-progress-card_lecture-info"],
+    [class*="lecture-progress-card_info"]
+) :is(a, p, span, strong, [class*="course-title"], [class*="lecture-title"], [data-testid="lecture-title"]) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="lecture-progress-card_lecture-info"],
+    [class*="lecture-progress-card_info"]
+) :is([class*="subtitle"], [class*="meta"], [class*="duration"], [class*="instructor"]) {
+    color: var(--udm-text-3) !important;
+}
+
+/* The media half of a lecture card is left completely alone — no background
+   overrides, so a background-image thumbnail or a solid placeholder both keep
+   rendering exactly as Udemy drew them. */
+
+/* --------------------------------------------------------------------------
+   3. Carousels and horizontal cards
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="carousel_scroll-item"],
+    [class*="carousel_slide"],
+    [class*="course-unit"] [role="group"]
+) {
+    background-color: transparent !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+/* Udemy's light hover plate on horizontal cards. */
+html[data-udm-theme="dark"] :is(
+    [class*="horizontal-card"],
+    [class*="lecture-card"],
+    [class*="carousel_scroll-item"] > a,
+    [class*="carousel_scroll-item"] > section,
+    [class*="course-unit"] [role="group"] > a,
+    [class*="course-unit"] [role="group"] > section
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+    outline-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="horizontal-card"],
+    [class*="lecture-card"],
+    [class*="carousel_scroll-item"] > a,
+    [class*="course-unit"] [role="group"] > a
+):hover {
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-strong) !important;
+    outline-color: var(--udm-border-strong) !important;
+    box-shadow: none !important;
+}
+
+/* Udemy applies the hover fill to `a.ud-link-neutral` and to the anonymous
+   divs that make up the text column. Cover both without hiding the media. */
+html[data-udm-theme="dark"] :is(
+    [class*="carousel_scroll-item"] a.ud-link-neutral,
+    [class*="course-unit"] a.ud-link-neutral
+):hover {
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="carousel_scroll-item"],
+    [class*="course-unit"] [role="group"]
+) a.ud-link-neutral:hover::after {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="carousel_scroll-item"], [class*="course-unit"] [role="group"]) :is(
+    [class*="card-title"],
+    [class*="course-title"],
+    [class*="title"],
+    h3,
+    h4
+) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="carousel_scroll-item"], [class*="course-unit"] [role="group"]) :is(
+    [class*="meta"],
+    [class*="duration"],
+    [class*="instructor"],
+    [class*="author"],
+    [class*="subtitle"]
+) {
+    color: var(--udm-text-3) !important;
+}
+
+/* Carousel arrows. */
+html[data-udm-theme="dark"] :is(
+    [class*="carousel_arrow"],
+    [class*="carousel_control"],
+    button[class*="carousel"]
+) {
+    background-color: var(--udm-surface-3) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+    box-shadow: var(--udm-shadow-1) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="carousel_arrow"],
+    [class*="carousel_control"],
+    button[class*="carousel"]
+):hover {
+    background-color: var(--udm-hover) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] [class*="carousel"] :is([class*="dot"], [class*="indicator"]) {
+    background-color: var(--udm-border-strong) !important;
+    border-color: var(--udm-border-strong) !important;
+}
+
+html[data-udm-theme="dark"] [class*="carousel"] :is([class*="dot"], [class*="indicator"])[class*="active"] {
+    background-color: var(--udm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Browse / search results
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="search-results"],
+    [class*="course-list"],
+    [class*="browse"],
+    [class*="filter-panel"],
+    [class*="sidebar-filter"]
+) {
+    background-color: transparent !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="filter-panel"],
+    [class*="filter-group"],
+    [class*="sidebar-filter"],
+    [class*="filter-checkbox"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="filter-panel"], [class*="filter-group"], [class*="sidebar-filter"]) :is(label, span, legend, p) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="filter-panel"], [class*="filter-group"], [class*="sidebar-filter"]) :is(h2, h3, [class*="heading"], [class*="title"]) {
+    color: var(--udm-text) !important;
+}
+
+/* "Clear filters" style links. */
+html[data-udm-theme="dark"] :is([class*="filter-panel"], [class*="sidebar-filter"]) a {
+    color: var(--udm-accent-hover) !important;
+}
+
+/* Modern App Router search filter chips & dropdown triggers. */
+html[data-udm-theme="dark"] :is(
+    [class*="filter-toggles"][class*="__chip"],
+    [class*="filter-dropdown"][class*="__trigger"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="filter-toggles"][class*="__chip"],
+    [class*="filter-dropdown"][class*="__trigger"]
+):hover {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] [class*="filter-toggles"][class*="--selected"] {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Homepage & merchandising cards that hardcode --color-white
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    [class*="enriched-skills"][class*="card"],
+    [class*="occupation-description"],
+    [class*="_container_uvwco_"],
+    [class*="ai-overview"][class*="wrapper"],
+    [class*="ai-overview"][class*="lecture-card"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] [class*="enriched-skills"][class*="card-label"] {
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] [class*="testimonials"][class*="testimonials"] {
+    background-color: var(--udm-bg) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="plus-icon-wrapper"], [class*="horizontal-bundle-unit"] [class*="plus-icon"]) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. My Learning (/home/my-courses/...)
+   -------------------------------------------------------------------------- */
+
+/* Top "My learning" header band & tabs. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"] :is(
+    [class*="my-courses"][class*="header"],
+    [class*="my-learning"][class*="header"],
+    [class*="jumbotron"]
+) {
+    background-color: var(--udm-bg-sunken) !important;
+    border-bottom: 1px solid var(--udm-border-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+/* Streak card, Schedule learning time banner, and enrolled course cards. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"] :is(
+    [class*="streak-card"],
+    [class*="learning-reminder"][class*="banner"],
+    [class*="learning-reminder"][class*="card"],
+    [class*="enrolled-course-card"],
+    [class*="my-courses"] section[class*="card"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"] :is(
+    [class*="filter"] button,
+    [class*="dropdown"] button,
+    [class*="sort"] button
+):not([class*="ud-btn-primary"]) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"] :is(
+    [class*="filter"] button,
+    [class*="dropdown"] button,
+    [class*="sort"] button
+):not([class*="ud-btn-primary"]):hover {
+    background-color: var(--udm-surface-3) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+
+/* My Learning tab canvas.
+   DOM-verified against Udemy's current My Learning page:
+     body.my-courses .my-courses__app .ud-tab-content
+   Udemy's my-courses--3fce.css:56 sets:
+     background: oklch(100% 0 0deg);
+   Keep this scoped to the My Learning route and use the theme surface token
+   so Soft / Deep / OLED presets continue to work. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses .my-courses__app .ud-tab-content {
+    background: var(--udm-bg) !important;
+    background-color: var(--udm-bg) !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. My Learning — Schedule learning time alert
+   DOM inspected on /home/my-courses/learning/ (v0.3.25)
+   Outer element:
+     [data-purpose="learning-reminder-banner"]
+       > .alert-banner-module--alert-banner--38ZcQ
+   Udemy's common-app stylesheet sets background-color: var(--color-white)
+   on the alert component. Override the actual alert element, not its
+   learning-reminder wrapper.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] {
+    --alert-banner-border-color: var(--udm-border) !important;
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    color: var(--udm-text) !important;
+    box-shadow: none !important;
+}
+
+/* The alarm/clock icon is a neutral Udemy icon by default. Use the active
+   extension accent so it remains visible against the dark banner surface. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] > svg.ud-icon-large {
+    color: var(--udm-accent) !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+}
+
+/* Heading and body use the extension's primary and secondary text tokens.
+   Preserve Udemy's inspected font size, weight, and line-height. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] h2.ud-heading-md {
+    color: var(--udm-text) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] [class*="alert-banner-module--body--"] {
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+}
+
+/* Primary action: Udemy purple fill with strong contrast. Scoped to the
+   alert's data-purpose action button, not every secondary button site-wide. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"] {
+    background: #a435f0 !important;
+    background-color: #a435f0 !important;
+    border: 1px solid #a435f0 !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    transition:
+        background-color var(--udm-duration) var(--udm-ease),
+        border-color var(--udm-duration) var(--udm-ease),
+        transform var(--udm-duration) var(--udm-ease) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"] :is(span, svg) {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"]:hover {
+    background: #8710d8 !important;
+    background-color: #8710d8 !important;
+    border-color: #8710d8 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* Dismiss stays visually secondary: transparent, readable and lightly
+   highlighted on hover without acquiring a button-like filled surface. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"] :is(span, svg) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"]:hover {
+    background: var(--udm-surface-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+/* Visible keyboard focus on both actions. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"]:focus-visible,
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses [data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"]:focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: 2px !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. My Learning — enrolled course cards (first-pass surface refinement)
+   DOM evidence:
+     .my-courses__course-card-grid
+       [data-purpose="container"].course-card-module--container--*
+         .course-card-module--image-container--*
+           img.course-card-image-module--image--*
+   Measured card: 230 × 257.34px
+   Measured image container: 230 × 129.375px
+   Measured image: 228 × 128.25px
+   Keep this scoped to My Learning; course landing-page cards are untouched.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses .my-courses__course-card-grid
+> div > div[class*="enrolled-course-card--container--"]
+> [data-purpose="container"][class*="course-card-module--container--"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius) !important;
+    box-shadow: var(--udm-shadow-1) !important;
+    overflow: hidden !important;
+    transition:
+        border-color var(--udm-duration) var(--udm-ease),
+        box-shadow var(--udm-duration) var(--udm-ease),
+        transform var(--udm-duration) var(--udm-ease) !important;
+}
+
+/* Restrained hover lift; no layout dimensions or grid gaps are changed. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses .my-courses__course-card-grid
+> div > div[class*="enrolled-course-card--container--"]
+> [data-purpose="container"][class*="course-card-module--container--"]:hover {
+    border-color: var(--udm-border-strong) !important;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 26%) !important;
+    transform: translateY(-2px);
+}
+
+/* The image stays 16:9 and fills the existing thumbnail box. The card root
+   provides the rounded outer silhouette, so remove the thumbnail's separate
+   square border to prevent a doubled edge. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses .my-courses__course-card-grid
+> div > div[class*="enrolled-course-card--container--"]
+> [data-purpose="container"][class*="course-card-module--container--"]
+[class*="course-card-module--image-container--"] {
+    background: var(--udm-surface) !important;
+    border: 0 !important;
+    border-radius: var(--udm-radius) var(--udm-radius) 0 0 !important;
+    overflow: hidden !important;
+}
+
+/* Preserve Udemy's native image source and ratio; prevent stretching. */
+html[data-udm-theme="dark"][data-udm-page="my-learning"]
+body.my-courses .my-courses__course-card-grid
+> div > div[class*="enrolled-course-card--container--"]
+> [data-purpose="container"][class*="course-card-module--container--"]
+[class*="course-card-module--image-container--"]
+img[class*="course-card-image-module--image--"] {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: 0 !important;
+    border-radius: inherit !important;
+}

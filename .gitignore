@@ -1,0 +1,15 @@
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local test artefacts
+*.log
+*.tmp
+*.crx
+*.pem
+*.key
+
+# Build/release output (keep store ZIP outside repository root)
+dist/

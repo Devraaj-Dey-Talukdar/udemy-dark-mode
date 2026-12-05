@@ -1,0 +1,880 @@
+/* ==========================================================================
+   Udemy Dark Mode · 05 · course player
+   --------------------------------------------------------------------------
+   Scope: /course/<slug>/learn/… — the lecture player.
+
+   The player can be switched off independently in the popup. When it is off
+   the content script does not mark the page as dark at all, so these rules
+   never apply and Udemy's native player is left untouched.
+
+   The video element itself is never recoloured, filtered or given a
+   background; only the surrounding chrome is themed.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Player shell — chrome only
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"] body {
+    background-color: var(--udm-bg) !important;
+}
+
+/* Style the player page header, but leave the native video-player wrapper
+   and media element to Udemy. */
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    header,
+    [class*="player-header"],
+    [class*="course-header"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    header,
+    [class*="player-header"]
+) :is(a, button, span, p, [class*="title"]) {
+    color: var(--udm-text-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Curriculum sidebar — strictly scoped to the confirmed sidebar
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] :is(h1, h2, h3, h4, [class*="title"], [class*="heading"]) {
+    color: var(--udm-text) !important;
+}
+
+/* Section headers and accordion panels are only styled inside the sidebar. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] :is(
+    .ud-accordion-panel,
+    .ud-accordion-panel-heading,
+    .ud-accordion-panel-toggler,
+    [class*="accordion-panel"],
+    [class*="section-heading"]
+) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] :is(
+    .ud-accordion-panel-content,
+    [class*="accordion-panel-content"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+/* Lecture rows only inside the actual sidebar list. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[class*="curriculum-item-link"] {
+    background-color: transparent !important;
+    border-color: var(--udm-border-soft) !important;
+    color: var(--udm-text-2) !important;
+    transition: background-color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[class*="curriculum-item-link"] > .item-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: var(--udm-text-2) !important;
+}
+
+/* Udemy paints the hover surface on the inner .item-link. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[class*="curriculum-item-link"]:not([aria-current="true"])
+> .item-link[class*="item-link--common--"]:hover {
+    background: var(--udm-hover) !important;
+    background-color: var(--udm-hover) !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transition:
+        background-color var(--udm-duration) var(--udm-ease),
+        color var(--udm-duration) var(--udm-ease) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[class*="curriculum-item-link"]:not([aria-current="true"])
+> .item-link[class*="item-link--common--"]:hover
+[data-purpose="item-title"] {
+    color: var(--udm-text) !important;
+}
+
+/* Use the exact current-state attribute observed on the LI. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] {
+    background: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+    box-shadow: inset 3px 0 0 var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] > .item-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] > .item-link
+:is([data-purpose="item-title"], [class*="curriculum-item-title"], span, a) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="item-title"] {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="curriculum-item-link--metadata"] {
+    color: var(--udm-text-3) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[class*="curriculum-item-link"]
+> .item-link:focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: -2px !important;
+}
+
+/* Course content / AI Assistant tabs. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    border-bottom: 1px solid var(--udm-border) !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"] {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"][aria-selected="true"] {
+    color: var(--udm-text) !important;
+    box-shadow: inset 0 -2px 0 var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"]:hover {
+    background: var(--udm-hover) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Below-the-video tabs: Overview, Q&A, Notes, Announcements, Transcript
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [class*="tab-pane"],
+    [class*="tab-content"],
+    [class*="tabpanel"],
+    [role="tabpanel"],
+    [class*="transcript"],
+    [class*="notes"],
+    [class*="overview"]
+) {
+    background-color: var(--udm-bg) !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [role="tabpanel"],
+    [class*="transcript"],
+    [class*="notes"],
+    [class*="overview"]
+) :is(h1, h2, h3, h4, h5, strong, b) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [role="tabpanel"],
+    [class*="transcript"],
+    [class*="notes"],
+    [class*="overview"]
+) :is(p, span, li, div, td, th, small) {
+    color: var(--udm-text-2) !important;
+}
+
+/* Transcript lines highlight the active cue. */
+html[data-udm-theme="dark"][data-udm-page="player"] [class*="transcript"] :is(
+    [class*="active"],
+    [class*="current"],
+    [aria-current="true"]
+) {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+/* Q&A and discussion threads. */
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [role="tabpanel"],
+    [class*="questions"],
+    [class*="discussion"]
+) :is([class*="comment"], [class*="answer"], [class*="post"], [class*="thread"]) {
+    background-color: var(--udm-surface) !important;
+    border: 1px solid var(--udm-border-soft) !important;
+    border-radius: var(--udm-radius) !important;
+    color: var(--udm-text-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Player controls and footer bar
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [class*="player-footer"],
+    [class*="footer-bar"],
+    [class*="bottom-bar"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [class*="player-footer"],
+    [class*="bottom-bar"]
+) :is(button, a, span) {
+    background-color: transparent !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"] :is(
+    [class*="player-footer"],
+    [class*="bottom-bar"]
+) :is(button, a):hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* Native video, video-container, iframe and canvas elements are not styled by the player stylesheet. */
+
+
+/* --------------------------------------------------------------------------
+   6. Evidence-based player sidebar and overview reminder refinements
+   DOM inspected on /course/<slug>/learn/...
+   Page attributes observed:
+     data-udm-theme="dark"
+     data-udm-page="player"
+     data-udm-surface="deep"
+     data-udm-accent="purple"
+   -------------------------------------------------------------------------- */
+
+/* The white surface belongs to the fixed sidebar column, not the tab strip.
+   Udemy's app shell applies a white background directly to this column. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+    border-left: 1px solid var(--udm-border) !important;
+}
+
+/* Keep all intermediate sidebar wrappers transparent so the column surface
+   remains continuous. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+section[data-purpose="sidebar"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+[class*="sidebar--tabs-wrapper--"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+[class*="tabs-module--tabs-container--"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--udm-text) !important;
+}
+
+/* Course content / AI Assistant tab strip. Keep the native tab layout,
+   but make its surface and divider coherent with the sidebar. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    border-bottom: 1px solid var(--udm-border) !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"] {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"][aria-selected="true"] {
+    color: var(--udm-text) !important;
+    box-shadow: inset 0 -2px 0 var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="tab-nav-buttons"] [role="tab"]:hover {
+    background: var(--udm-hover) !important;
+    color: var(--udm-text) !important;
+}
+
+/* The current lecture's LI already carries aria-current=true and the
+   extension accent-soft background. Udemy applies a separate pale surface
+   to its child .item-link; make that child transparent so the parent state
+   remains visible without the white/lilac flash. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] {
+    background: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+    box-shadow: inset 3px 0 0 var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] > .item-link {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] > .item-link
+:is([data-purpose="item-title"], [class*="curriculum-item-title"], span, a) {
+    color: var(--udm-text) !important;
+}
+
+/* Preserve a visible keyboard focus ring independently of the selected-row
+   surface. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] li[aria-current="true"] > .item-link:focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: -2px !important;
+}
+
+/* Reuse the My Learning schedule-banner treatment on the player Overview
+   tab. The same Udemy learning-reminder alert component is used here. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] {
+    --alert-banner-border-color: var(--udm-border) !important;
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    color: var(--udm-text) !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] > svg.ud-icon-large {
+    color: var(--udm-accent) !important;
+    fill: currentColor !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] h2.ud-heading-md {
+    color: var(--udm-text) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] [class*="alert-banner-module--body--"] {
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"] {
+    background: #a435f0 !important;
+    background-color: #a435f0 !important;
+    border: 1px solid #a435f0 !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"] :is(span, svg) {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"]:hover {
+    background: #8710d8 !important;
+    background-color: #8710d8 !important;
+    border-color: #8710d8 !important;
+    color: #ffffff !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"]:hover {
+    background: var(--udm-surface-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="action"]:focus-visible,
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="learning-reminder-banner"]
+> [class*="alert-banner-module--alert-banner--"] button[data-purpose="dismiss"]:focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: 2px !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Shaka empty popover layer — keep the video visible behind it
+   DOM confirmed:
+     .shaka-control-bar-module--video-popover-area--*
+     .shaka-control-bar-module--popover-area--*
+   The empty layer is absolutely positioned over the bottom 70px of the
+   video viewport. Keep its geometry and pointer-events untouched; only
+   remove the opaque surface that was hiding the picture beneath it.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--video-popover-area"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. Sidebar header actions — remove the remaining light control surfaces
+   The exact close/collapse button markup is not yet available in DOM notes.
+   Scope using accessible control names and sidebar action class fragments,
+   rather than styling every button in the curriculum panel.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+:is(button, [role="button"]):is(
+    [aria-label*="sidebar" i],
+    [aria-label*="close" i],
+    [aria-label*="collapse" i],
+    [aria-label*="expand" i],
+    [title*="sidebar" i],
+    [title*="close" i],
+    [title*="collapse" i],
+    [title*="expand" i]
+),
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+:is(
+    [class*="sidebar--close"],
+    [class*="sidebar--collapse"],
+    [class*="sidebar--toggle"],
+    [class*="sidebar--header-action"]
+) :is(button, [role="button"]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+main[class*="app--column-container--"] > div[class*="app--sidebar-column--"]
+:is(button, [role="button"]):is(
+    [aria-label*="sidebar" i],
+    [aria-label*="close" i],
+    [aria-label*="collapse" i],
+    [aria-label*="expand" i],
+    [title*="sidebar" i],
+    [title*="close" i],
+    [title*="collapse" i],
+    [title*="expand" i]
+):hover {
+    background: var(--udm-hover) !important;
+    background-color: var(--udm-hover) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Transparent Shaka hover controls and timeline popover surfaces
+   Preserve the control geometry and interaction. Only the opaque panel
+   backgrounds are removed; icons, progress tracks and preview imagery stay
+   under Shaka's native rendering.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--control-bar-wrapper"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--video-popover-area"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--popover-area"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep Shaka's interactive control buttons visually lightweight while
+   preserving the theme's accent hover affordance. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"] :is(button, [role="button"]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"] :is(button, [role="button"]):hover {
+    background: var(--udm-accent-soft) !important;
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   10. Sidebar close-button gradient — exact DOM source confirmed
+   Parent: .sidebar--close-btn-container--rq9SW
+   The child button is already transparent. The parent paints a white fade.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--close-btn-container"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep the actual close action visually quiet and theme-consistent. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="sidebar-button-close"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [data-purpose="sidebar-button-close"]:hover {
+    background: var(--udm-hover) !important;
+    background-color: var(--udm-hover) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Shaka control bar and hover timeline — avoid opaque generic surfaces
+   The generic [class*="control-bar"] rule has been removed above. Keep the
+   visible Shaka controls and timeline popover layers transparent, while
+   retaining icons, progress track, preview images and native geometry.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--control-bar-wrapper"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--video-popover-area"],
+html[data-udm-theme="dark"][data-udm-page="player"]
+[class*="shaka-control-bar-module--popover-area"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Shaka may paint its control-area surface using pseudo-elements. Neutralise
+   only those surfaces on the wrapper/popover layers, not the timeline art. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+:is(
+    [data-purpose="video-control-bar"],
+    [class*="shaka-control-bar-module--control-bar-wrapper"],
+    [class*="shaka-control-bar-module--video-popover-area"],
+    [class*="shaka-control-bar-module--popover-area"]
+)::before,
+html[data-udm-theme="dark"][data-udm-page="player"]
+:is(
+    [data-purpose="video-control-bar"],
+    [class*="shaka-control-bar-module--control-bar-wrapper"],
+    [class*="shaka-control-bar-module--video-popover-area"],
+    [class*="shaka-control-bar-module--popover-area"]
+)::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Controls remain legible and clickable against the video. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"] :is(button, [role="button"]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="video-control-bar"] :is(button, [role="button"]):hover {
+    background: var(--udm-accent-soft) !important;
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. AI Assistant sidebar tab — scoped to the live Udemy DOM
+   Verified live panel ID: tabs--3-content-1
+   Verified hierarchy:
+     sidebar--chatbot
+       learning-assistant-module--wrapper
+         message-list-module--wrapper
+           message-list-module--container
+             message-list-module--messages-list-container
+               message-list-module--messages-list-full-height
+                 message-list-module--greeting-message-container
+                 [data-testid="suggested-prompts"]
+   The generated tabs ID changes between page instances, so match the
+   stable tabs-- prefix and the observed -content-1 suffix.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border) !important;
+    color-scheme: dark !important;
+}
+
+/* Main AI assistant chat surface and the message-list wrappers that were
+   identified in the supplied DevTools hierarchy. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+:is(
+    [class*="sidebar--chatbot"],
+    [class*="learning-assistant-module--wrapper"],
+    [class*="message-list-module--wrapper"],
+    [class*="message-list-module--container"],
+    [class*="message-list-module--messages-list-container"],
+    [class*="message-list-module--messages-list-full-height"],
+    [class*="message-list-module--greeting-message-container"],
+    [class*="assistant-greeting-module--container"]
+) {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border-soft) !important;
+    box-shadow: none !important;
+}
+
+/* The greeting copy and explanatory/legal text. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+:is(
+    [class*="assistant-greeting-module"],
+    [class*="learning-assistant-module--message"]
+) :is(h1, h2, h3, h4, p, span, small, strong, b, a) {
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+:is(
+    [class*="assistant-greeting-module"],
+    [class*="learning-assistant-module--message"]
+) :is(h1, h2, h3, h4, strong, b) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+:is(
+    [class*="assistant-greeting-module"],
+    [class*="learning-assistant-module--message"]
+) a {
+    color: var(--udm-accent-hover) !important;
+    text-decoration-color: var(--udm-accent) !important;
+}
+
+/* Suggested prompt rail and each suggested question surface. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] :is(
+    [class*="suggested-prompts-module--container-wrapper"],
+    [class*="suggested-prompts-module--container"],
+    [role="menu"]
+) {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    background-image: none !important;
+    border-color: var(--udm-border-soft) !important;
+    box-shadow: none !important;
+}
+
+/* The captured DOM shows suggestion items ending in Udemy prompt buttons.
+   Style only these prompt actions, not every button in the whole sidebar. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] button,
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] [role="menuitem"] {
+    background: var(--udm-surface-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    background-image: none !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text-2) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] button:hover,
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"]
+[data-testid="suggested-prompts"] [role="menuitem"]:hover {
+    background: var(--udm-hover) !important;
+    background-color: var(--udm-hover) !important;
+    border-color: var(--udm-accent-ring) !important;
+    color: var(--udm-text) !important;
+}
+
+/* Question composer lives in the assistant's sidebar region. Keep it styled
+   separately from the scrollable message list. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--chatbot"]
+:is(input, textarea, [role="textbox"], [contenteditable="true"]) {
+    background: var(--udm-surface-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    background-image: none !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text) !important;
+    caret-color: var(--udm-accent) !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--chatbot"]
+:is(input, textarea, [role="textbox"], [contenteditable="true"])::placeholder {
+    color: var(--udm-text-3) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--chatbot"]
+:is(button, [role="button"]):hover {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-text) !important;
+}
+
+/* Assistant send action retains the active accent. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--chatbot"]
+button[type="submit"] {
+    background: var(--udm-accent) !important;
+    background-color: var(--udm-accent) !important;
+    border-color: var(--udm-accent) !important;
+    color: #11131a !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"] [class*="sidebar--chatbot"]
+button[type="submit"]:hover {
+    background: var(--udm-accent-hover) !important;
+    background-color: var(--udm-accent-hover) !important;
+    border-color: var(--udm-accent-hover) !important;
+    color: #11131a !important;
+}
+
+/* Icons inside the AI Assistant panel follow their parent foreground. */
+html[data-udm-theme="dark"][data-udm-page="player"]
+[data-purpose="sidebar"]
+[role="tabpanel"][id^="tabs--"][id$="-content-1"] svg {
+    color: currentColor !important;
+}

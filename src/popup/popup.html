@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Udemy Dark Mode</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app__header">
+            <img class="app__icon" src="../../icons/icon48.png" width="34" height="34" alt="">
+            <div class="app__titles">
+                <h1 class="app__title">Udemy Dark Mode</h1>
+                <p class="app__status" id="status">Checking this tab…</p>
+            </div>
+            <span class="app__version" id="version"></span>
+        </header>
+
+        <main class="app__body">
+            <section class="card">
+                <div class="row">
+                    <div class="row__text">
+                        <span class="row__label" id="theme-label">Dark theme</span>
+                        <span class="row__hint">Apply the theme on udemy.com</span>
+                    </div>
+                    <button
+                        type="button"
+                        id="theme-toggle"
+                        class="switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-labelledby="theme-label"
+                    >
+                        <span class="switch__thumb"></span>
+                    </button>
+                </div>
+            </section>
+
+            <fieldset class="card group" id="surface-group">
+                <legend class="group__legend">Surface</legend>
+                <div class="segmented">
+                    <label class="segmented__item">
+                        <input type="radio" name="surface" value="soft">
+                        <span>Soft</span>
+                    </label>
+                    <label class="segmented__item">
+                        <input type="radio" name="surface" value="deep">
+                        <span>Deep</span>
+                    </label>
+                    <label class="segmented__item">
+                        <input type="radio" name="surface" value="oled">
+                        <span>OLED</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="card group" id="accent-group">
+                <legend class="group__legend">Accent</legend>
+                <div class="swatches">
+                    <label class="swatch">
+                        <input type="radio" name="accent" value="purple">
+                        <span class="swatch__dot swatch__dot--purple"></span>
+                        <span class="swatch__name">Purple</span>
+                    </label>
+                    <label class="swatch">
+                        <input type="radio" name="accent" value="blue">
+                        <span class="swatch__dot swatch__dot--blue"></span>
+                        <span class="swatch__name">Blue</span>
+                    </label>
+                    <label class="swatch">
+                        <input type="radio" name="accent" value="teal">
+                        <span class="swatch__dot swatch__dot--teal"></span>
+                        <span class="swatch__name">Teal</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <section class="card">
+                <div class="row">
+                    <div class="row__text">
+                        <span class="row__label" id="player-label">Course player</span>
+                        <span class="row__hint">Theme the /learn/ lecture view</span>
+                    </div>
+                    <button
+                        type="button"
+                        id="player-toggle"
+                        class="switch"
+                        role="switch"
+                        aria-checked="true"
+                        aria-labelledby="player-label"
+                    >
+                        <span class="switch__thumb"></span>
+                    </button>
+                </div>
+            </section>
+
+            <button type="button" id="reload" class="reload" hidden>
+                Reload the Udemy tab to apply
+            </button>
+        </main>
+
+        <footer class="app__footer">
+            <span class="app__shortcut">
+                <kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd>
+                <span class="app__shortcut-label">toggle</span>
+            </span>
+            <button type="button" id="reset" class="link">Reset</button>
+        </footer>
+    </div>
+
+    <script src="../common/config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

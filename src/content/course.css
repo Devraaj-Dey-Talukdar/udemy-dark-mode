@@ -1,0 +1,985 @@
+/* ==========================================================================
+   Udemy Dark Mode · 04 · course landing pages
+   --------------------------------------------------------------------------
+   Scope: /course/<slug> and its tabs. The player (/course/<slug>/learn) has
+   its own file and is excluded by the content script's route classifier.
+
+   Approach
+   --------
+   theme.css bridges Udemy's `--applied-*` design tokens and `.root-container`
+   to our dark palette, so native App Router layout blocks already inherit a
+   dark canvas without stripping backgrounds off every wrapper `<div>`.
+   This file targets the specific course-landing-page sections, sticky bars,
+   hero backdrop, sidebar card, curriculum accordion and legacy fallbacks.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Layout shell
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :where(
+    [class*="course-landing-page"][class*="layout-container"],
+    [class*="_container_ilinm_"],
+    [class*="_content_ilinm_"],
+    [class*="_body-container_ilinm_"],
+    [class*="subs-diff-wrapper"]
+) {
+    background-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero / title banner & sticky course header bar
+   -------------------------------------------------------------------------- */
+
+/* Sticky top bar that appears when scrolling down the course page. Must stay
+   opaque so course body headings never bleed through behind it. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="sticky-header"][class*="sticky-header-container"],
+    [class*="slider-menu"]
+) {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    border-bottom: 1px solid var(--udm-border) !important;
+    color: var(--udm-text) !important;
+    box-shadow: var(--udm-shadow-1) !important;
+}
+
+/* Full-bleed hero backdrop (`_title-area_ilinm_71:before` paints the band). */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-landing-page"][class*="title-area"],
+    [class*="_title-area_ilinm_"],
+    [class*="course-landing-page__top"],
+    [class*="course-header"]
+),
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-landing-page"][class*="title-area"],
+    [class*="_title-area_ilinm_"]
+)::before {
+    background: var(--udm-surface) !important;
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-lede"][class*="title"],
+    [class*="sticky-header"] [class*="title"],
+    [class*="course-landing-page__top"] :is(h1, h2, h3)
+) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-lede"][class*="headline"],
+    [class*="course-lede"] p
+) {
+    color: var(--udm-text-2) !important;
+}
+
+/* Keep star ratings in warm amber while keeping rating counts readable. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [data-purpose="rating-number"],
+    [class*="star-rating"] svg
+) {
+    color: #f6b95c !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="bestseller"],
+    [class*="ribbon-tag"]
+) {
+    background-color: var(--udm-badge-bg) !important;
+    color: var(--udm-badge-text) !important;
+    border-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Premium / subscription diff strip
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="subs-diff-container"] {
+    background-color: var(--udm-surface) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="subs-diff"] [class*="_badge_"] {
+    background-color: #7c2ae8 !important;
+    color: #ffffff !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="subs-diff"] [class*="_badge_"] :is(span, svg) {
+    color: #ffffff !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="subs-diff"] [class*="_separator_"] {
+    background-color: var(--udm-border) !important;
+    border-color: var(--udm-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Content panels & promo callouts
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [data-purpose*="what-you-will-learn"],
+    [data-purpose*="what-youll-learn"],
+    [class*="coding-exercise-container"]
+) {
+    background-color: var(--udm-surface) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [class*="coding-exercise-container"]
+) :is(h2, h3) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [class*="coding-exercise-container"],
+    [class*="course-includes"],
+    [data-purpose="course-description"]
+) :is(li, p, span, div) {
+    color: var(--udm-text-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Related topics pills
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    ul[aria-label="Explore related topics"] a,
+    [class*="related-topics"] a[class*="ud-btn"],
+    a[class*="related-topic"],
+    button[class*="related-topic"],
+    a[class*="topic-chip"],
+    button[class*="topic-chip"]
+) {
+    background-color: var(--udm-surface-2) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-pill) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    ul[aria-label="Explore related topics"] a,
+    [class*="related-topics"] a[class*="ud-btn"],
+    a[class*="related-topic"],
+    button[class*="related-topic"],
+    a[class*="topic-chip"],
+    button[class*="topic-chip"]
+):hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Course curriculum accordion
+   -------------------------------------------------------------------------- */
+
+/* `:where()` on the curriculum ancestor keeps specificity low so the section
+   heading rule below overrides the panel background cleanly. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :where([data-purpose="course-curriculum"], [class*="curriculum-module"])
+    :is(.ud-accordion-panel, [class*="curriculum-section"][class*="__panel"], [class*="_panel_"]) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :is(
+        .ud-accordion-panel-heading,
+        .ud-accordion-panel-toggler,
+        [class*="_panel-toggler_"],
+        [class*="accordion-panel-toggler"]
+    ) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :is(.ud-accordion-panel-toggler, [class*="_panel-toggler_"]):hover {
+    background-color: var(--udm-surface-3) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :is(.ud-accordion-panel-heading, .ud-accordion-panel-toggler, [class*="_panel-toggler_"])
+    :is(span, strong, h2, h3, p, div) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :is(.ud-accordion-panel-content, [class*="accordion-panel-content"], [class*="_content_xk1nn_"]) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border-soft) !important;
+    color: var(--udm-text-2) !important;
+}
+
+/* Lecture rows inside an expanded section. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :where([data-purpose="course-curriculum"], .ud-accordion-panel-content)
+    :is([class*="curriculum-section"][class*="__row"], [class*="curriculum-item"], [class*="lecture-row"], li) {
+    background-color: transparent !important;
+    border-color: var(--udm-border-soft) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+    :where([data-purpose="course-curriculum"], .ud-accordion-panel-content)
+    :is([class*="curriculum-section"][class*="__row"], [class*="curriculum-item"], [class*="lecture-row"]):hover {
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-lecture-title"],
+    [data-purpose="item-title"],
+    [class*="lecture-title"]
+) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    a[class*="course-lecture-title"],
+    [data-purpose="preview-lecture"],
+    button[class*="preview"]
+) {
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [data-purpose="show-more"] {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [data-purpose="show-more"]:hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Purchase sidebar & mobile sticky footer
+   -------------------------------------------------------------------------- */
+
+/* The outer sidebar column stays transparent; the inner `_sidebar-panel_` owns
+   the elevated card surface. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="course-landing-page"][class*="__sidebar"],
+    [class*="_sidebar_ilinm_"]
+) {
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_sidebar-panel_"],
+    [class*="course-landing-page"][class*="__sidebar-container"],
+    [class*="sticky-buy-box"]
+) {
+    background-color: var(--udm-surface) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    color: var(--udm-text) !important;
+    box-shadow: var(--udm-shadow-2) !important;
+    overflow: hidden;
+}
+
+/* Keep the course preview image gradient overlay untouched. */
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="course-preview-entry-point"] [class*="__text"] {
+    color: #ffffff !important;
+}
+
+/* Collapsible subscription vs individual purchase sections inside sidebar. */
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="collapsible-purchase-section"][class*="__panel"] {
+    background-color: transparent !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="collapsible-purchase-section"][class*="__panel-toggler"] {
+    background: transparent !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_sidebar-panel_"],
+    [class*="course-landing-page"][class*="__sidebar-container"],
+    [data-purpose="buy-box"]
+) :is([data-purpose="course-price-text"], [data-purpose="price-text-container"], [class*="title-row"]) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_sidebar-panel_"],
+    [class*="course-landing-page"][class*="__sidebar-container"]
+) :is([data-purpose="original-price-container"], del, s) {
+    color: var(--udm-text-3) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [data-purpose="discount-expiration"],
+    [class*="discount-deadline"] span
+) {
+    color: #ff9a9a !important;
+}
+
+/* Alert / notice banners inside the sidebar (only semantic alert roles). */
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="_sidebar-panel_"] :is(.ud-alert, [role="note"]) {
+    background-color: var(--udm-info-bg) !important;
+    border: 1px solid var(--udm-info-border) !important;
+    border-radius: var(--udm-radius) !important;
+    color: var(--udm-info-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="_sidebar-panel_"] :is(.ud-alert, [role="note"]) :is(span, p, div, strong) {
+    color: var(--udm-info-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="_sticky-footer_"] {
+    background-color: var(--udm-surface) !important;
+    border-top: 1px solid var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Bundle unit, students also bought, instructor & reviews
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="bundle-unit-container"] section,
+    [class*="students-also-bought"] [class*="course-card"],
+    [class*="review-container"]
+) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border) !important;
+    border-radius: var(--udm-radius) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="bundle-unit-container"] [class*="plus-icon-wrapper"] {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="instructor-card"],
+    [class*="instructor-list-card"]
+) :is(h2, h3, a, strong) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="instructor-card"] [class*="instructor-title"],
+    [class*="instructor-card"] [class*="stats"],
+    [class*="review-container"] [class*="time-since"]
+) {
+    color: var(--udm-text-3) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [data-purpose="show-reviews-modal-trigger-button"] {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [data-purpose="show-reviews-modal-trigger-button"]:hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Dividers & media safety
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(hr, [class*="divider"], [class*="separator"]) {
+    border-color: var(--udm-border) !important;
+    background-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(img:not([src*="logo-udemy.svg"]), video, iframe, canvas, picture) {
+    filter: none !important;
+    background-color: transparent !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. Course hero badges + What you'll learn visual polish (v0.3.1)
+   --------------------------------------------------------------------------
+   Scope is limited to the course landing page. Homepage badge styling and
+   all other course-page components remain unchanged.
+   -------------------------------------------------------------------------- */
+
+/* What you'll learn: keep the section surface, remove the extra nested
+   outlines around the heading and each objective tile. The earlier generic
+   section rule could match both the outer module and inner wrappers, making
+   several unnecessary rounded rectangles appear inside this panel. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [data-purpose*="what-you-will-learn"],
+    [data-purpose*="what-youll-learn"]
+) {
+    background-color: var(--udm-surface) !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Nested layout containers, heading wrappers and objective cells should not
+   draw their own borders. Text and check icons retain their existing styling. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [data-purpose*="what-you-will-learn"],
+    [data-purpose*="what-youll-learn"]
+) :where(div, section, article, ul, ol, li, header, h2, h3) {
+    background-color: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove decorative pseudo-element outlines only inside this module. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [data-purpose*="what-you-will-learn"],
+    [data-purpose*="what-youll-learn"]
+) :where(div, section, article, ul, ol, li, header, h2, h3)::before,
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="what-you-will-learn"],
+    [class*="what-youll-learn"],
+    [data-purpose*="what-you-will-learn"],
+    [data-purpose*="what-youll-learn"]
+) :where(div, section, article, ul, ol, li, header, h2, h3)::after {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Course hero badges use the same deep-green treatment as homepage
+   Bestseller ribbons: #1D3B42 background + #A8E2E8 text.
+   Target badge/tag elements only inside the course title/hero area. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_title-area_"],
+    [class*="title-area"],
+    [class*="course-header"],
+    [class*="course-landing-page__top"]
+) :is(
+    [class*="bestseller"],
+    [class*="ribbon"]:not([class*="ribbon-wrapper"]),
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [class*="badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]) {
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    box-shadow: none !important;
+}
+
+/* The label text inside hero badges should inherit the deeper green palette,
+   while keeping any icons legible. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_title-area_"],
+    [class*="title-area"],
+    [class*="course-header"],
+    [class*="course-landing-page__top"]
+) :is(
+    [class*="bestseller"],
+    [class*="ribbon"]:not([class*="ribbon-wrapper"]),
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [class*="badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]) :is(span, strong, em) {
+    background-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. Course badge spacing + scroll header / Students also bought badges
+   (v0.3.2)
+   --------------------------------------------------------------------------
+   Keep the homepage badge palette, but explicitly cover the two separate
+   course-page render locations: the compact sticky course header and the
+   Students also bought merchandising cards.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_title-area_"],
+    [class*="title-area"],
+    [class*="course-header"],
+    [class*="course-landing-page__top"],
+    [class*="sticky-header"],
+    [class*="slider-menu"]
+) :is(
+    [class*="bestseller"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]) {
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+/* Labels inside those badges must stay legible even in the compact sticky bar. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_title-area_"],
+    [class*="title-area"],
+    [class*="course-header"],
+    [class*="course-landing-page__top"],
+    [class*="sticky-header"],
+    [class*="slider-menu"]
+) :is(
+    [class*="bestseller"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]) :is(span, strong, em) {
+    background-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+/* Add breathing room between adjacent course hero badges.
+   Margin is applied to the Bestseller badge itself, so the layout does not
+   depend on Udemy's changing CSS-module wrapper class or display mode. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="_title-area_"],
+    [class*="title-area"],
+    [class*="course-header"],
+    [class*="course-landing-page__top"],
+    [class*="sticky-header"],
+    [class*="slider-menu"]
+) :is(
+    [class*="bestseller"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [data-purpose*="bestseller"]
+):not([class*="rating"]):not([data-purpose*="rating"]) {
+    margin-inline-end: 8px !important;
+    vertical-align: middle;
+}
+
+/* The Students also bought area uses its own merchandising card markup.
+   Apply the homepage deep-green badge treatment there too, while excluding
+   rating pills so star ratings keep their neutral surface and amber stars. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="students-also-bought"],
+    [class*="bundle-unit-container"]
+) :is(
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="bestseller"],
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]):not([class*="star"]) {
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+
+/* Keep text inside Students also bought badges from inheriting a faded or
+   white-on-white state from Udemy's original light badge styles. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="students-also-bought"],
+    [class*="bundle-unit-container"]
+) :is(
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="bestseller"],
+    [class*="course-badge"],
+    [class*="course-badges"],
+    [class*="tag_tag"],
+    [class*="ud-badge"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"],
+    [data-purpose*="tag"]
+):not([class*="rating"]):not([data-purpose*="rating"]):not([class*="star"]) :is(span, strong, em) {
+    background-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. Shared course-page tags: sticky title bar + Students also bought
+   (v0.3.21)
+   --------------------------------------------------------------------------
+   The v0.3.2 selectors scoped tags to guessed sticky/students wrappers.
+   Udemy renders these tag chips in separate structures, so those ancestor
+   fragments did not reliably match. Style the shared tag primitives anywhere
+   on the course page, while explicitly excluding the rating pill/star.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_tag"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="bestseller"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"]
+):not([class*="rating"]):not([data-purpose*="rating"]):not(:has(svg[class*="star"])) {
+    background: var(--udm-badge-bg) !important;
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* Make the text inside all course-page tag chips inherit the homepage badge
+   palette. Keep icons/text hidden by Udemy's faded light-theme styles visible. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_tag"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="bestseller"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"]
+):not([class*="rating"]):not([data-purpose*="rating"]):not(:has(svg[class*="star"])) :is(
+    span, strong, em, a, b
+) {
+    background-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+/* A tag_tag can be used for both rating chips and ordinary metadata chips.
+   The star-containing rating chip remains on its existing neutral surface;
+   non-rating chips in recommendation rails receive the deep-green badge. */
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="tag_tag"]:not(:has(svg[class*="star"])) {
+    background-color: var(--udm-badge-bg) !important;
+    border-color: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] [class*="tag_tag"]:not(:has(svg[class*="star"])) :is(span, strong, em) {
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+/* Give adjacent badge chips a deliberate 8px gap. The margin is placed on
+   each chip, rather than relying on a generated wrapper's display mode. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_tag"],
+    [class*="ribbon-tag"],
+    [class*="ribbon_ribbon"],
+    [class*="badge-bestseller"],
+    [class*="bestseller"],
+    [class*="role-play"],
+    [class*="role_play"],
+    [data-purpose*="bestseller"],
+    [data-purpose*="course-badge"]
+):not([class*="rating"]):not([data-purpose*="rating"]):not(:has(svg[class*="star"])) {
+    margin-inline-end: 8px !important;
+    vertical-align: middle;
+}
+
+/* Preserve the original amber rating number and star colours, and keep the
+   rating pill's neutral surface rather than turning it into a green badge. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_rating"],
+    [class*="tag_tag"]:has(svg[class*="star"]),
+    [data-purpose*="rating"]
+) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_rating"],
+    [class*="tag_tag"]:has(svg[class*="star"]),
+    [data-purpose*="rating"]
+) :is(svg, span, strong) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="tag_rating"],
+    [class*="tag_tag"]:has(svg[class*="star"]),
+    [data-purpose*="rating"]
+) svg[class*="star"] {
+    color: #f6b95c !important;
+    fill: currentColor !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. Exact Udemy ribbon CSS-variable overrides (v0.3.22)
+   Based on user-captured live DOM / outerHTML:
+   - ._ribbon-wrapper_vuopm_16
+     > ._tag_9k3bu_29._ribbon-tag_9k3bu_66
+     > ._ribbon_1rbp9_16
+   - Students-also-bought metadata list:
+     ul._list_v3mbd_16 > li containing svg use[href="#icon-people"]
+       > ._ribbon_1rbp9_16
+   Udemy sets pastel values as inline custom properties on the innermost
+   ribbon elements. Override those variables at the exact consuming element.
+   -------------------------------------------------------------------------- */
+
+/* HERO + STICKY COURSE HEADER: separate the two badges and remove any
+   green fill previously applied to the shared wrapper itself. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+[class*="ribbon-wrapper"] {
+    display: flex !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* The pill wrappers must not paint a combined background. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+[class*="ribbon-wrapper"] > [class*="ribbon-tag"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    margin: 0 !important;
+}
+
+/* Override Udemy's inline pastel custom properties on the actual ribbon.
+   This is the critical correction: the earlier rules only reached wrapper
+   elements, while the inner ribbon retained --color-teal-150 / purple-150. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+[class*="ribbon-wrapper"] > [class*="ribbon-tag"] > [class*="ribbon"] {
+    --ribbon-background-color: var(--udm-badge-bg) !important;
+    --ribbon-color: var(--udm-badge-text) !important;
+    background-color: var(--ribbon-background-color) !important;
+    color: var(--ribbon-color) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+/* Ensure any nested label/icon follows the ribbon text colour. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+[class*="ribbon-wrapper"] > [class*="ribbon-tag"] > [class*="ribbon"] :is(span, strong, em, svg) {
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+/* STUDENTS ALSO BOUGHT: the user-count ribbon is the list item whose SVG
+   references #icon-people. It is distinct from the first rating/star ribbon.
+   Give this count chip a subdued dark-neutral surface, not Bestseller green. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+section[class*="_card_"] ul[class*="_list_"] > li:has(svg.ud-icon-xsmall) > [class*="ribbon"] {
+    --ribbon-background-color: var(--udm-surface-2) !important;
+    --ribbon-color: var(--udm-text-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text-2) !important;
+    border: 1px solid var(--udm-border) !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+/* Keep the people icon and count visible on the dark metadata chip. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+section[class*="_card_"] ul[class*="_list_"] > li:has(svg.ud-icon-xsmall) > [class*="ribbon"] :is(svg, span, strong) {
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+}
+
+/* Preserve the existing rating pill in the first list item, including its
+   numeric rating and amber star. These rules deliberately do not recolour it. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+section[class*="_card_"] ul[class*="_list_"] > li:has(svg [data-purpose="star-rating-mask"]) > [class*="ribbon"] {
+    --ribbon-background-color: var(--udm-surface-2) !important;
+    --ribbon-color: var(--udm-text-2) !important;
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+section[class*="_card_"] ul[class*="_list_"] > li:has(svg [data-purpose="star-rating-mask"]) [data-purpose="rating-number"] {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+section[class*="_card_"] ul[class*="_list_"] > li:has(svg [data-purpose="star-rating-mask"]) svg {
+    color: #f6b95c !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   14. v0.3.23 — separate hero ribbons + remove related-section heading ring
+   --------------------------------------------------------------------------
+   DOM evidence: the title metadata wrapper is `._ribbon-wrapper_vuopm_16`,
+   containing two `._tag_..._ribbon-tag_...` children, each with an inner
+   `._ribbon_...` element. A broad `[class*="ribbon"]` rule previously painted
+   the wrapper itself, creating one continuous teal strip. Only the inner
+   ribbon should have the badge surface.
+   -------------------------------------------------------------------------- */
+
+/* Keep the wrapper layout-only and expose the page background between pills. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+div[class*="ribbon-wrapper"] {
+    display: inline-flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    column-gap: 8px !important;
+    width: max-content !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Child wrappers also remain transparent; the actual inner ribbon paints. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+div[class*="ribbon-wrapper"] > div[class*="ribbon-tag"] {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Force the deep-green treatment onto each independent Bestseller/Role Play
+   surface, overriding Udemy's per-element inline palette custom properties. */
+html[data-udm-theme="dark"][data-udm-page="course"]
+div[class*="ribbon-wrapper"] > div[class*="ribbon-tag"] > div[class*="ribbon"] {
+    --ribbon-background-color: var(--udm-badge-bg) !important;
+    --ribbon-color: var(--udm-badge-text) !important;
+    background: var(--udm-badge-bg) !important;
+    background-color: var(--udm-badge-bg) !important;
+    color: var(--udm-badge-text) !important;
+    border: 0 !important;
+    border-radius: 3px !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"]
+div[class*="ribbon-wrapper"] > div[class*="ribbon-tag"] > div[class*="ribbon"] :is(span, strong, em) {
+    background: transparent !important;
+    color: var(--udm-badge-text) !important;
+    opacity: 1 !important;
+}
+
+/* The related-topics section wrapper/title is not a chip. Remove its capsule
+   background, border and radius; retain pill styling on actual topic links. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="related-topics"],
+    [class*="related-topic"]
+):not(a):not(button):not([role="link"]) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    [class*="related-topics"],
+    [class*="related-topic"]
+) :is(h1, h2, h3, [class*="heading"], [class*="title"]):not(a):not(button) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Reinforce the intended topic-chip appearance on click targets only. */
+html[data-udm-theme="dark"][data-udm-page="course"] :is(
+    ul[aria-label="Explore related topics"] a,
+    [class*="related-topics"] a[class*="ud-btn"],
+    a[class*="related-topic"],
+    button[class*="related-topic"],
+    a[class*="topic-chip"],
+    button[class*="topic-chip"]
+) {
+    background-color: var(--udm-surface-2) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-pill) !important;
+    color: var(--udm-text-2) !important;
+    box-shadow: none !important;
+}

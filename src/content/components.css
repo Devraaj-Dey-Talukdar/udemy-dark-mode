@@ -1,0 +1,626 @@
+/* ==========================================================================
+   Udemy Dark Mode · 02 · shared components
+   --------------------------------------------------------------------------
+   Header bar, category navigation, search, popovers, the Udemy design
+   system (`ud-btn`, `ud-modal`, `ud-alert`, …), tooltips and the footer.
+   Everything here is shared between page types.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Header bar
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    header,
+    [data-testid="udemy-header"],
+    [class*="desktop-header_container"],
+    [class*="desktop-header_header"],
+    [class*="mobile-header_header"],
+    [class*="_container_lpsfb_"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border-soft) !important;
+    box-shadow: none !important;
+}
+
+/* Promo / announcement smart bar above the header. */
+html[data-udm-theme="dark"] :is(#smart-bar-container, [data-testid="smart-bar-container"]) [class*="_smart-bar_"] {
+    background: var(--udm-info-bg) !important;
+    background-color: var(--udm-info-bg) !important;
+    color: var(--udm-info-text) !important;
+    border-bottom: 1px solid var(--udm-info-border) !important;
+}
+
+html[data-udm-theme="dark"] :is(#smart-bar-container, [data-testid="smart-bar-container"]) :is(span, p, a, strong, button) {
+    color: var(--udm-info-text) !important;
+}
+
+/* Udemy renders the logo as an <img>/<svg>; leave it alone, only make sure
+   it is not sitting on a white plate. */
+html[data-udm-theme="dark"] header :is(a, button, [role="button"], span) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] header :is(a, button, [role="button"]):hover {
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Category navigation — the second level under the header
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :where(#__next > div) > nav,
+html[data-udm-theme="dark"] nav[aria-label],
+html[data-udm-theme="dark"] [class*="category-nav"] {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] :where(#__next > div) > nav :is(a, button, [role="button"], span),
+html[data-udm-theme="dark"] nav[aria-label] :is(a, button, [role="button"], span) {
+    color: var(--udm-text-2) !important;
+    opacity: 1 !important;
+    border-radius: var(--udm-radius-sm);
+    transition: color var(--udm-duration) var(--udm-ease),
+                background-color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :where(#__next > div) > nav :is(a, button, [role="button"]):hover,
+html[data-udm-theme="dark"] nav[aria-label] :is(a, button, [role="button"]):hover {
+    color: var(--udm-accent-hover) !important;
+    background-color: var(--udm-accent-soft) !important;
+}
+
+html[data-udm-theme="dark"] :where(#__next > div) > nav :is([aria-current="page"], [aria-selected="true"]),
+html[data-udm-theme="dark"] nav[aria-label] :is([aria-current="page"], [aria-selected="true"]) {
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header triggers (Explore, My Learning, cart, profile)
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([class*="desktop-header_gap-button"], [class*="popper-reference"]) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="desktop-header_dropdown-button"],
+    [class*="desktop-header-button"],
+    a[class*="desktop-header-button"],
+    button[class*="desktop-header-button"],
+    [class*="desktop-header_gap-button"] > a,
+    [class*="desktop-header_gap-button"] > button
+) {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text-2) !important;
+    text-decoration: none !important;
+    transition: background-color var(--udm-duration) var(--udm-ease),
+                color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="desktop-header_dropdown-button"],
+    [class*="desktop-header-button"],
+    [class*="desktop-header_gap-button"] > a,
+    [class*="desktop-header_gap-button"] > button
+):hover {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="desktop-header_dropdown-button"],
+    [class*="desktop-header-button"]
+)[aria-expanded="true"] {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(
+    [class*="desktop-header_dropdown-button"],
+    [class*="desktop-header-button"],
+    [class*="desktop-header_gap-button"] > a,
+    [class*="desktop-header_gap-button"] > button
+):focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Search field
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    .ud-search-form-autocomplete,
+    .ud-form-group[class*="desktop-header-search-bar"],
+    [class*="desktop-header-search-bar"],
+    [class*="desktop-header_search-bar"],
+    [class*="mobile-header_search-bar"],
+    [class*="search-bar-lg"],
+    [class*="search-bar-multi"]
+) {
+    background-color: var(--udm-surface-2) !important;
+    background-image: none !important;
+    color: var(--udm-text) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-pill) !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transition: background-color var(--udm-duration) var(--udm-ease),
+                border-color var(--udm-duration) var(--udm-ease),
+                box-shadow var(--udm-duration) var(--udm-ease);
+}
+
+/* The pill owns the surface; form, group and input stay transparent. */
+html[data-udm-theme="dark"] .ud-search-form-autocomplete :is(form, .ud-form-group, .ud-search-form-autocomplete-input-group),
+html[data-udm-theme="dark"] .ud-search-form-autocomplete :is(input, .ud-text-input, .ud-search-form-autocomplete-input) {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] .ud-search-form-autocomplete input::placeholder {
+    color: var(--udm-text-3) !important;
+    opacity: 1 !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-search-form-autocomplete, [class*="desktop-header-search-bar"]):focus-within {
+    background-color: var(--udm-surface-3) !important;
+    border-color: var(--udm-accent) !important;
+    box-shadow: 0 0 0 2px var(--udm-accent-ring) !important;
+}
+
+html[data-udm-theme="dark"] .ud-search-form-autocomplete button[type="submit"] {
+    background: transparent !important;
+    color: var(--udm-text-3) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-udm-theme="dark"] .ud-search-form-autocomplete button[type="submit"] :is(svg, use) {
+    color: var(--udm-text-3) !important;
+    fill: currentColor !important;
+}
+
+html[data-udm-theme="dark"] .ud-search-form-autocomplete:focus-within button[type="submit"] {
+    color: var(--udm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Search autocomplete ("Trending")
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    .ud-search-form-autocomplete-suggestions,
+    .ud-search-form-autocomplete-suggestions-with-image,
+    [class*="autocomplete-suggestions"],
+    ul[role="listbox"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-lg) !important;
+    box-shadow: var(--udm-shadow-2) !important;
+    overflow: hidden;
+}
+
+html[data-udm-theme="dark"] :is(ul[role="listbox"], [class*="autocomplete-suggestions"]) :is(li, div, span, a) {
+    background-color: transparent !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] .ud-search-form-autocomplete-title {
+    color: var(--udm-text-3) !important;
+    font-weight: 600 !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="suggestion-block-list-item"], [class*="autocomplete-suggestion"]) {
+    background-color: transparent !important;
+    color: var(--udm-text-2) !important;
+    transition: background-color var(--udm-duration) var(--udm-ease),
+                color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :is([class*="suggestion-block-list-item"], [class*="autocomplete-suggestion"]):is(:hover, [aria-selected="true"]) {
+    background-color: var(--udm-hover) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="suggestion-block-list-item"], [class*="autocomplete-suggestion"]) :is(span, p, div, svg) {
+    color: var(--udm-text-3) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Header popovers — Explore and My Learning
+   --------------------------------------------------------------------------
+   Udemy mounts these into a popper portal, which is why they are matched by
+   class fragment at the body level rather than inside <header>.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    div[class*="popper_popover-content"],
+    div[class*="desktop-header_dropdown"],
+    [data-popper-placement][class*="popover"],
+    [class*="_dropdown-menu_"],
+    [class*="_popover_3tlng_"],
+    [class*="filter-dropdown"][class*="__panel"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border) !important;
+    box-shadow: var(--udm-shadow-2) !important;
+}
+
+/* Side drawers (All Filters, mobile menu, cart drawer). */
+html[data-udm-theme="dark"] :is(
+    [class*="side-drawer"],
+    [class*="_drawer-content_"],
+    [class*="_drawer-header_"],
+    [class*="_drawer-footer_"],
+    [class*="panel-menu_footer"],
+    [class*="mobile-header_full-page-overlay"],
+    [class*="cart-slider-menu"]
+) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border) !important;
+}
+
+/* Layout wrappers inside the menu stay transparent so the surface above
+   shows through. */
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"]) :is(div, section, ul, ol, li, article) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"], [class*="filter-dropdown"][class*="__panel"]) :is(a, p, span, label) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"], [class*="filter-dropdown"][class*="__panel"]) :is(h1, h2, h3, h4, [class*="heading"], [class*="title"]):not([class*="ud-btn"]) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"]) :is(a, [role="menuitem"], [role="option"]) {
+    border-radius: var(--udm-radius-sm);
+    transition: background-color var(--udm-duration) var(--udm-ease),
+                color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"]) :is(a, [role="menuitem"], [role="option"]):hover {
+    background-color: var(--udm-hover) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"]) :is(hr, [class*="divider"], [class*="separator"]) {
+    background-color: var(--udm-border) !important;
+    border-color: var(--udm-border) !important;
+}
+
+/* Progress tracks in the My Learning card. */
+html[data-udm-theme="dark"] :is(div[class*="popper_popover-content"], div[class*="desktop-header_dropdown"], [class*="_dropdown-menu_"], [class*="_popover_3tlng_"]) :is([class*="progress"], .ud-progress) {
+    background-color: var(--udm-surface-3) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Udemy design-system buttons
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] .ud-btn {
+    border-radius: var(--udm-radius-sm);
+    transition: background-color var(--udm-duration) var(--udm-ease),
+                border-color var(--udm-duration) var(--udm-ease),
+                color var(--udm-duration) var(--udm-ease);
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-primary, .ud-btn-brand, [class*="ud-btn-primary"]) {
+    background-color: #a435f0 !important;
+    border-color: #a435f0 !important;
+    color: #ffffff !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-primary, .ud-btn-brand, [class*="ud-btn-primary"]) :is(span, svg) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-primary, .ud-btn-brand, [class*="ud-btn-primary"]):hover {
+    background-color: #8710d8 !important;
+    border-color: #8710d8 !important;
+    color: #ffffff !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-secondary, [class*="ud-btn-secondary"]) {
+    background-color: transparent !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-secondary, [class*="ud-btn-secondary"]) :is(span, svg) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-secondary, [class*="ud-btn-secondary"]):hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent-hover) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-white, .ud-btn-knockout-solid, [class*="ud-btn-white"]) {
+    background-color: var(--udm-surface-3) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] .ud-btn-white-outline {
+    background-color: transparent !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-ghost, .ud-btn-text, .ud-btn-link, .ud-btn-link-underline, [class*="ud-btn-ghost"]) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-ghost, .ud-btn-text, .ud-btn-link, .ud-btn-link-underline, [class*="ud-btn-ghost"]) :is(span, svg) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-btn-ghost, .ud-btn-text, .ud-btn-link, .ud-btn-link-underline):hover {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] .ud-btn:disabled,
+html[data-udm-theme="dark"] .ud-btn-disabled {
+    background-color: var(--udm-surface-3) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text-3) !important;
+    cursor: not-allowed !important;
+}
+
+html[data-udm-theme="dark"] .ud-btn:focus-visible {
+    outline: 2px solid var(--udm-accent-ring) !important;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Dialogs and modals
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([role="dialog"], [class*="ud-modal"], [class*="modal-dialog"]) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border) !important;
+    box-shadow: var(--udm-shadow-2) !important;
+}
+
+html[data-udm-theme="dark"] :is([role="dialog"], [class*="ud-modal"]) :is(h1, h2, h3, h4, p, span, label, li, strong) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([role="dialog"], [class*="ud-modal"]) :is(p, small, li) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is([role="dialog"], [class*="ud-modal"]) :is(input, textarea, select) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="modal-backdrop"], [class*="modal-backdrop--"]) {
+    background-color: rgb(0 0 0 / 70%) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="modal_dialog"], [class*="_dialog_"]) .ud-footer-btns {
+    background-color: var(--udm-surface) !important;
+    border-top: 1px solid var(--udm-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Tooltips, alerts and toasts
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([role="tooltip"], .ud-tooltip, [class*="tooltip_container"]) {
+    background-color: var(--udm-surface-3) !important;
+    color: var(--udm-text) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-sm) !important;
+    box-shadow: var(--udm-shadow-1) !important;
+}
+
+html[data-udm-theme="dark"] :is([role="tooltip"], .ud-tooltip) :is(span, div, p) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-alert, [class*="ud-alert"]) {
+    background-color: var(--udm-surface-2) !important;
+    border: 1px solid var(--udm-border) !important;
+    border-radius: var(--udm-radius-sm) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] .ud-alert-success {
+    background-color: #14301f !important;
+    border-color: #2f6b45 !important;
+    color: #b6f0c9 !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-alert-danger, .ud-alert-error) {
+    background-color: #331a1c !important;
+    border-color: #7a3538 !important;
+    color: #ffc7c7 !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-alert-warning, .ud-alert-attention) {
+    background-color: #332a13 !important;
+    border-color: #7a6233 !important;
+    color: #ffe3a3 !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-alert-info, .ud-alert-information) {
+    background-color: var(--udm-info-bg) !important;
+    border-color: var(--udm-info-border) !important;
+    color: var(--udm-info-text) !important;
+}
+
+/* Alert copy keeps the alert's own colour rather than the global body ink. */
+html[data-udm-theme="dark"] :is(.ud-alert, [class*="ud-alert"]) :is(span, p, div, strong, small, li) {
+    color: inherit !important;
+}
+
+html[data-udm-theme="dark"] :is([role="status"], [class*="toast"], [class*="notification-bar"]) {
+    background-color: var(--udm-surface-3) !important;
+    border: 1px solid var(--udm-border) !important;
+    color: var(--udm-text) !important;
+    box-shadow: var(--udm-shadow-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer, pagination, tabs and breadcrumbs
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(footer, [class*="footer_container"], [class*="ud-footer"], [class*="_footer_1koqt_"]) {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="_footer-section_"], [class*="_footer-section-med-background"]) {
+    background-color: var(--udm-surface) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] [class*="_footer-section-dark-background"] {
+    background-color: var(--udm-bg-sunken) !important;
+    border-color: var(--udm-border-soft) !important;
+}
+
+html[data-udm-theme="dark"] :is(footer, [class*="footer_container"], [class*="ud-footer"], [class*="_footer_1koqt_"]) :is(a, p, span, li, small) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is(footer, [class*="footer_container"], [class*="_footer_1koqt_"]) a:hover {
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="pager"], [class*="pagination"]) :is(a, button, span, li) {
+    background-color: transparent !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="pager"], [class*="pagination"]) :is(a, button):hover {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-accent-hover) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="pager"], [class*="pagination"]) :is([aria-current="page"], [class*="active"]) {
+    background-color: var(--udm-accent-soft) !important;
+    color: var(--udm-accent-hover) !important;
+    border-color: var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"] [class*="scroller-container"] {
+    --scroller-button-previous-bg: linear-gradient(to right, var(--udm-bg) 75%, transparent);
+    --scroller-button-next-bg: linear-gradient(to left, var(--udm-bg) 75%, transparent);
+}
+
+html[data-udm-theme="dark"] :is([role="tab"], [class*="tab-trigger"], [class*="nav-tabs"] button, [class*="tabs-nav-buttons"] button) {
+    background-color: transparent !important;
+    color: var(--udm-text-3) !important;
+    border-color: transparent !important;
+}
+
+html[data-udm-theme="dark"] :is([role="tab"], [class*="tab-trigger"], [class*="tabs-nav-buttons"] button):is([aria-selected="true"], [class*="active"]) {
+    background-color: transparent !important;
+    color: var(--udm-text) !important;
+    border-bottom-color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="breadcrumb"], nav[aria-label*="readcrumb" i]) :is(a, span, li) {
+    color: var(--udm-text-3) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="breadcrumb"], nav[aria-label*="readcrumb" i]) a:hover {
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. Assorted design-system primitives
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(.ud-badge, [class*="ud-badge"]) {
+    background-color: var(--udm-surface-3) !important;
+    color: var(--udm-text-2) !important;
+    border-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-progress, [class*="progress-bar"]) {
+    background-color: var(--udm-surface-3) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-skeleton, [class*="skeleton"], [class*="shimmer"]) {
+    background-color: var(--udm-surface-2) !important;
+    background-image: none !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-divider, hr) {
+    border-color: var(--udm-border) !important;
+    background-color: var(--udm-border) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-radio, .ud-checkbox, .ud-toggle) :is(label, span, p) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-fake-toggle-checkbox, .ud-fake-toggle-radio) {
+    background-color: var(--udm-surface-2) !important;
+    border-color: var(--udm-border-strong) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] .ud-real-toggle-input:checked ~ .ud-fake-toggle-checkbox {
+    background-color: var(--udm-accent) !important;
+    border-color: var(--udm-accent) !important;
+    color: #0f1117 !important;
+}
+
+html[data-udm-theme="dark"] .ud-real-toggle-input:checked ~ .ud-fake-toggle-radio {
+    border-color: var(--udm-accent) !important;
+    box-shadow: 0 0 0 0.25rem var(--udm-surface-2) inset !important;
+    background-color: var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"] :is(.ud-heading-xs, .ud-heading-sm, .ud-heading-md, .ud-heading-lg) {
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Page-level "more" / "load more" pagination buttons
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is([class*="load-more"], [data-purpose="load-more"]) {
+    background-color: transparent !important;
+    border-color: var(--udm-border) !important;
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is([class*="load-more"], [data-purpose="load-more"]):hover {
+    background-color: var(--udm-accent-soft) !important;
+    border-color: var(--udm-accent) !important;
+    color: var(--udm-accent-hover) !important;
+}

@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Udemy Dark Mode · 01 · foundation
+   --------------------------------------------------------------------------
+   Load order (see manifest.json):
+       theme.css → components.css → cards.css → course.css → player.css
+
+   Every rule that changes appearance is gated behind
+   `html[data-udm-theme="dark"]`. The content script writes that attribute
+   synchronously at document_start, so switching the extension off leaves
+   Udemy exactly as it shipped.
+
+   Specificity conventions used across the five files:
+     · canvas / typography          (0,1,x)   ← this file
+     · shared components            (0,2,x)   ← components.css
+     · cards and carousels          (0,3,x)   ← cards.css
+     · page-scoped overrides        (0,3,x)   ← course.css / player.css
+   `:where()` is used for root scoping so it contributes no specificity.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+    /* Accent — overridable per profile via data-udm-accent */
+    --udm-accent: #b49aff;
+    --udm-accent-hover: #cbbaff;
+    --udm-accent-soft: rgb(180 154 255 / 11%);
+    --udm-accent-softer: rgb(180 154 255 / 6%);
+    --udm-accent-ring: rgb(180 154 255 / 26%);
+
+    /* Surfaces — overridable per profile via data-udm-surface */
+    --udm-bg: #101218;
+    --udm-bg-sunken: #0c0e13;
+    --udm-surface: #171a22;
+    --udm-surface-2: #1c202a;
+    --udm-surface-3: #232834;
+    --udm-hover: #2a303c;
+    --udm-active: #333a48;
+
+    /* Text */
+    --udm-text: #eef0f6;
+    --udm-text-2: #b9c0cf;
+    --udm-text-3: #8b93a4;
+
+    /* Lines */
+    --udm-border: #2e3441;
+    --udm-border-soft: #262b36;
+    --udm-border-strong: #3c4356;
+
+    /* Semantic surfaces */
+    --udm-info-bg: #2a2340;
+    --udm-info-border: #5a4a80;
+    --udm-info-text: #e3d9ff;
+
+    --udm-badge-bg: #1d3b42;
+    --udm-badge-text: #a8e2e8;
+
+    --udm-danger: #ff8a8a;
+
+    /* Shape + motion */
+    --udm-radius-sm: 6px;
+    --udm-radius: 10px;
+    --udm-radius-lg: 14px;
+    --udm-radius-pill: 999px;
+
+    --udm-ease: cubic-bezier(0.2, 0, 0.2, 1);
+    --udm-duration: 160ms;
+
+    --udm-shadow-1: 0 1px 2px rgb(0 0 0 / 35%);
+    --udm-shadow-2: 0 14px 38px rgb(0 0 0 / 55%), 0 2px 10px rgb(0 0 0 / 45%);
+}
+
+/* Accent presets */
+html[data-udm-accent="blue"] {
+    --udm-accent: #7fb0ff;
+    --udm-accent-hover: #a6c9ff;
+    --udm-accent-soft: rgb(127 176 255 / 12%);
+    --udm-accent-softer: rgb(127 176 255 / 7%);
+    --udm-accent-ring: rgb(127 176 255 / 28%);
+}
+
+html[data-udm-accent="teal"] {
+    --udm-accent: #5fd6c2;
+    --udm-accent-hover: #8ce6d6;
+    --udm-accent-soft: rgb(95 214 194 / 12%);
+    --udm-accent-softer: rgb(95 214 194 / 7%);
+    --udm-accent-ring: rgb(95 214 194 / 28%);
+}
+
+/* Surface presets */
+html[data-udm-surface="soft"] {
+    --udm-bg: #16181f;
+    --udm-bg-sunken: #121419;
+    --udm-surface: #1c1f28;
+    --udm-surface-2: #22262f;
+    --udm-surface-3: #292e39;
+    --udm-hover: #303643;
+    --udm-active: #383f4e;
+    --udm-border: #343a47;
+    --udm-border-soft: #2c313c;
+    --udm-border-strong: #434a5b;
+}
+
+html[data-udm-surface="oled"] {
+    --udm-bg: #000000;
+    --udm-bg-sunken: #000000;
+    --udm-surface: #0b0c10;
+    --udm-surface-2: #101218;
+    --udm-surface-3: #16181f;
+    --udm-hover: #1c1f27;
+    --udm-active: #23272f;
+    --udm-border: #23272f;
+    --udm-border-soft: #191c22;
+    --udm-border-strong: #333947;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --udm-duration: 0.01ms;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. Canvas & Udemy Design System token bridge
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] {
+    color-scheme: dark;
+    background-color: var(--udm-bg);
+    accent-color: var(--udm-accent);
+}
+
+/* Udemy's modern App Router frontends drive almost all surfaces, text and
+   borders through `--applied-*` custom properties on `:root` and
+   `.ud-color-scheme-light` / `.ud-color-scheme-dark`. Bridging those tokens
+   here themes native components cleanly before any selector overrides run. */
+html[data-udm-theme="dark"],
+html[data-udm-theme="dark"] .ud-color-scheme-light,
+html[data-udm-theme="dark"] .ud-color-scheme-dark {
+    --applied-background-default: var(--udm-bg);
+    --applied-background-light: var(--udm-surface);
+    --applied-background-pale: var(--udm-surface);
+    --applied-background-midtone: var(--udm-surface-2);
+    --applied-background-midtone-transparent: rgb(42 48 60 / 45%);
+    --applied-background-dark: var(--udm-surface);
+    --applied-background-accent: var(--udm-accent-soft);
+    --applied-background-accent-dark: #2c1e52;
+    --applied-background-info: var(--udm-info-bg);
+    --applied-background-warning: #332a13;
+    --applied-background-positive: #14301f;
+    --applied-background-negative: #331a1c;
+
+    --applied-text-default: var(--udm-text);
+    --applied-text-subdued: var(--udm-text-2);
+    --applied-text-knockout: var(--udm-text);
+    --applied-text-link: var(--udm-accent-hover);
+    --applied-text-link-decoration: var(--udm-accent);
+    --applied-text-positive: #7ce2a2;
+    --applied-text-negative: #ff9a9a;
+    --applied-text-warning: #ffd782;
+    --applied-text-star: #f6b95c;
+
+    --applied-border-default: var(--udm-border);
+    --applied-border-subdued: var(--udm-border-soft);
+    --applied-border-accent: var(--udm-accent);
+    --applied-border-mid: var(--udm-border-strong);
+    --applied-border-dark: var(--udm-border-strong);
+    --applied-border-knockout: var(--udm-border-strong);
+    --applied-border-input: var(--udm-border);
+    --applied-border-input-focus: var(--udm-accent);
+    --applied-border-button: var(--udm-accent);
+}
+
+html[data-udm-theme="dark"] body {
+    background-color: var(--udm-bg) !important;
+    color: var(--udm-text) !important;
+}
+
+/* The main app shell (both legacy Pages Router `#__next` / `main` and modern
+   App Router `.root-container` / `.root-content` / `.ud-color-scheme-light`).
+   `:where()` keeps this at (0,1,1) so component rules can override it without
+   an !important arms race. */
+html[data-udm-theme="dark"] :where(
+    #__next,
+    #main-content,
+    #main-content-anchor,
+    main,
+    [role="main"],
+    .ud-main-content-wrapper,
+    .ud-main-content,
+    .root-container,
+    .root-content,
+    .ud-full-viewport-container,
+    .ud-color-scheme-light
+):not([style*="applied-background-pale"]) {
+    background-color: var(--udm-bg) !important;
+    color: var(--udm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--udm-text) !important;
+}
+
+/* Udemy hard-codes near-black ink on almost every element, including plain
+   `div` and `span` wrappers that carry no meaningful hook. Neutralising it in
+   one very low-specificity pass is the only way to avoid dark-on-dark text in
+   the corners of the app we have not named. Every component layer below
+   (0,2,x and up) outranks this, so buttons, badges, alerts and cards still
+   restore their own colours. */
+html[data-udm-theme="dark"] :is(
+    div, span, p, li, dt, dd, blockquote, figcaption,
+    label, legend, small, td, th, caption, figcaption
+) {
+    color: var(--udm-text-2) !important;
+}
+
+html[data-udm-theme="dark"] :is(strong, b, em) {
+    color: var(--udm-text) !important;
+}
+
+html[data-udm-theme="dark"] :is(input, textarea)::placeholder {
+    color: var(--udm-text-3) !important;
+    opacity: 1 !important;
+}
+
+/* Udemy dims secondary text with `opacity` on the element itself. On a dark
+   background that reads as washed-out grey mush, so text nodes inside the
+   themed overlays are normalised. Deliberately limited to text elements —
+   a blanket `*` rule also reveals elements the app is animating out. */
+html[data-udm-theme="dark"] :is([class*="popper_popover-content"], [class*="desktop-header_dropdown"], [role="dialog"], [role="menu"], [role="listbox"]) :is(a, p, span, li, label, strong, b, em, small) {
+    opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Links
+   --------------------------------------------------------------------------
+   Only plain prose links are recoloured. `ud-btn` and `ud-link` elements
+   carry their own contrasting palette (a white label on purple, for
+   example) and recolouring them turned CTAs invisible in v0.1.x.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] a:not([class*="ud-btn"]):not([class*="ud-link"]) {
+    color: var(--udm-accent-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Form controls
+   --------------------------------------------------------------------------
+   `color-scheme: dark` already handles native widgets, checkboxes, radio
+   buttons and range inputs. Only text-entry controls need a repaint.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    input[type="datetime-local"],
+    textarea,
+    select,
+    .ud-text-input,
+    .ud-text-input-container,
+    .ud-select,
+    .ud-compact-form-control-container-focus
+) {
+    background-color: var(--udm-surface-2) !important;
+    color: var(--udm-text) !important;
+    border-color: var(--udm-border) !important;
+    caret-color: var(--udm-accent) !important;
+}
+
+html[data-udm-theme="dark"] .ud-text-input-container .ud-text-input {
+    background-color: transparent !important;
+}
+
+html[data-udm-theme="dark"] :is(select, .ud-select) option {
+    background-color: var(--udm-surface-2);
+    color: var(--udm-text);
+}
+
+html[data-udm-theme="dark"] :is(input, textarea, select):disabled {
+    background-color: var(--udm-surface) !important;
+    color: var(--udm-text-3) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Media
+   --------------------------------------------------------------------------
+   Course thumbnails, previews, video and embedded frames keep their native
+   rendering. Nothing here is ever inverted or dimmed.
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] :is(img, video, canvas, picture, iframe, object, embed, svg image) {
+    filter: none !important;
+}
+
+/* Udemy's light-theme header renders the dark-ink `logo-udemy.svg`; invert
+   its luminance while rotating hue 180deg so the wordmark turns crisp white
+   and the purple caret stays purple. Footer logos (`logo-udemy-inverted.svg`)
+   are already white and are excluded. */
+html[data-udm-theme="dark"] img[src*="logo-udemy.svg"]:not([src*="inverted"]) {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Chrome details
+   -------------------------------------------------------------------------- */
+
+html[data-udm-theme="dark"] * {
+    scrollbar-color: var(--udm-border-strong) var(--udm-bg-sunken);
+}
+
+html[data-udm-theme="dark"] :focus-visible {
+    outline-color: var(--udm-accent-ring);
+}
+
+html[data-udm-theme="dark"] ::selection {
+    background-color: rgb(180 154 255 / 32%);
+    color: var(--udm-text);
+}
+
+/* --------------------------------------------------------------------------
+   8. Print — never send a dark page to the printer
+   -------------------------------------------------------------------------- */
+
+@media print {
+    html[data-udm-theme="dark"] body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    html[data-udm-theme="dark"] :is(h1, h2, h3, h4, h5, h6, p, li, span, a, td, th, div) {
+        background-color: transparent !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
