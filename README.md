@@ -30,6 +30,7 @@ A customizable dark theme for Udemy's website, including the homepage, course pa
 6. Open Udemy and refresh any Udemy tabs that were already open.
 
 The extension is also intended to be distributed through the Chrome Web Store once the listing has passed Google's review.
+The extension is already available on Microsoft Edge extensions store  `https://microsoftedge.microsoft.com/addons/detail/udemy-dark-mode/hmfklfbongihkgnkbpcfeeialfjbeelf`
 
 ## User settings and permissions
 
